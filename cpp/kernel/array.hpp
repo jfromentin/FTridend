@@ -120,8 +120,8 @@ public:
   //! \param i index where look
   T& operator[](size_t i);
 
-  //! Operator<
-  //bool operator<(const Array& array) const;
+  //! Operator==
+  bool operator==(const Array& array) const;
 
   //! Append an array to the current one
   Array append(const Array& array) const;  
@@ -404,21 +404,20 @@ Array<T> Array<T>::append(const Array<T>& arr) const {
   return res;
 }
 
-//--------------------------------
-// Array::operator<(const Array&)
-//--------------------------------
+//---------------------------------
+// Array::operator==(const Array&)
+//---------------------------------
 
-/*template<class T>
-bool Array<T>::operator<(const Array<T>& arr) const {
+template<class T>
+bool Array<T>::operator==(const Array<T>& arr) const {
   if (s == arr.s){
-    for ( size_t i = 0; i < s; ++ i){
-      if (array[i] != arr.array[i]) return array[i] < arr.array[i];
+    for (size_t i = 0; i < s; ++ i){
+      if (array[i] != arr.array[i]) return false;
     }
-    return false;
+    return true;
   }
-  return s < arr.s;
-  }*/
-
+  return false;
+}
 
 //***********************
 //* Auxiliary functions *

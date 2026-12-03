@@ -20,6 +20,8 @@
 
 #include <iostream>
 #include "bset.hpp"
+#include "quasi_shuffle.hpp"
+#include "quasi_shuffle_iterator.hpp"
 #include "schroeder_forest.hpp"
 #include "schroeder_tree.hpp"
 
@@ -35,6 +37,8 @@ int main() {
   cout << "\u2518" << endl;
 
   launch(test_BSet, "BSet");
+  launch(test_QuasiShuffle, "QuasiShuffle");
+  launch(test_QuasiShuffleIterator, "QuasiShuffleIterator");
   launch(test_SchroederForest, "SchroederForest");
   launch(test_SchroederTree, "SchroederTree");
 }

@@ -24,11 +24,21 @@ int test_SchroederTree() {
   SchroederTree t_empty;
   test_equal(t_empty.height(), 0);
   test_equal(t_empty.angles(), 0);
-  SchroederTree t1 = {{}, {4, 6}, {4, 5, 6}, {1, 2, 3, 4, 5, 6}};
+
+  // Left comb decomposition
+  SchroederTree t1 = {{}, {4, 6}, {4, 5, 6}, {1, 4, 5, 6}, {1, 2, 3, 4, 5, 6}};
   Array<SchroederForest> lc1 = t1.left_comb_decomposition();
-  cout << to_string(lc1) << endl;
+  test_equal(lc1.size(), 2);
+  test_equal(lc1[0], SchroederForest({{2}, {1, 2}}));
+  test_equal(lc1[1], SchroederForest({{}, {1, 2}}));
+
+
+  // Right comb decomposition
   SchroederTree t2 = {{}, {2}, {2, 4, 5}, {2, 3, 4, 5}, {1, 2, 3, 4, 5}};
   Array<SchroederForest> rc2 = t2.right_comb_decomposition();
-  cout << to_string(rc2)<< endl;
+  test_equal(rc2.size(), 2);
+  test_equal(rc2[0], SchroederForest({{}, {1}}));
+  test_equal(rc2[1], SchroederForest({{2}, {1, 2}}));
+  
   return 0;
 }

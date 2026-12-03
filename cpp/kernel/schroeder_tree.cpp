@@ -41,7 +41,6 @@ Array<SchroederForest> SchroederTree::left_comb_decomposition() const {
     if (not X.is_empty()) {
       int al = X.min() + 1;
       int ar = A.max();
-      cout << l << ", " << al << ", " << ar << endl;
       res.push_back(get_forest(l, al, ar));
       A = BSet::range(al - 2);      
     }
@@ -57,8 +56,6 @@ Array<SchroederForest> SchroederTree::right_comb_decomposition() const {
     if (not X.is_empty()) {
       int al = A.min();
       int ar = X.max() - 1;
-      cout << l << ", " << al << ", " << ar << " : " << to_string(A) << " and " << to_string(X) << endl;
-
       res.push_back(get_forest(l, al, ar));
       A = BSet::range(ar + 2, n);      
     }

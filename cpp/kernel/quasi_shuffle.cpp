@@ -20,128 +20,89 @@
 
 #include "quasi_shuffle.hpp"
 
-void QuasiShuffle::display() const {
-  for(int i = 0; i < l + r; ++ i) cout << tab[i] + 1 << ' ';
-  cout << " : ";
-  for(int i = 0; i < l + r; ++ i){
-    GType g = graft_type(i);
-    if (g == GLeft) cout << 'L';
-    if (g == GRight) cout << 'R';
-    if (g == GBoth) cout << 'B';
-  }
-  cout << endl;
-}
-
-void QuasiShuffle::initialize() {
-  if (l == 0 or r == 0) {
-    type = QSBase;
-    int n = l + r;
-    for (int i = 0; i < n; ++ i) tab[i] = i;
-    tau = nullptr;
-  }
-  else {
-    switch(p) {
-    case PLeft:
-    case PLeftMiddle:
-    case PAll:
-      type = QSLeft;
-      tau = new QuasiShuffle(l - 1, r);
-      compute_left_sigma();
-      break;
-    case PMiddle:
-    case PRightMiddle:
-      type = QSMiddle;
-      tau = new QuasiShuffle(l - 1, r - 1);
-      compute_middle_sigma();
-      break;
-    case PRight:
-      type = QSRight;
-      tau = new QuasiShuffle(l, r - 1);
-      compute_right_sigma();
-      break;
-    default:
-      assert(false);
-    }
-  }
-}
-
-void QuasiShuffle::compute_sigma() {
+QuasiShuffle::QuasiShuffle(const QuasiShuffle& tau, QSType type) {
+  ///cout << "Construct form " << to_string(tau.as_surjection()) << " with left = " << tau.l << " and right = " << tau.r << endl;;
+  int i, k, ntau;
+  vmax = tau.vmax + 1;
   switch(type) {
-  case QSBase:
-    break;
   case QSLeft:
-    compute_left_sigma();
+    //cout << "<- Left conctruction" << endl;
+    l = tau.l + 1;
+    r = tau.r;
+    data[0] = 0;
+    ntau = l + r - 1;
+    for (i = 0; i < ntau; ++ i) {
+      data[i + 1] = tau.data[i] + 1;
+    }
     break;
   case QSMiddle:
-    compute_middle_sigma();
+    //cout << "<- Middle conctruction" << endl;
+    l = tau.l + 1;
+    r = tau.r + 1;
+    data[0] = 0;
+    data[l] = 0;
+    ntau = l + r - 2;
+    k = 1;
+    for (i = 0; i < ntau; ++ i) {
+      if (k == l) ++ k;
+      data[k] = tau.data[i] + 1;
+      ++ k;
+    }
     break;
   case QSRight:
-    compute_right_sigma();
+    //cout << "<- Right conctruction" << endl;
+    l = tau.l;
+    r = tau.r + 1;
+    data[l] = 0;
+    ntau = l + r - 1;
+    k = 0;
+    for (i = 0; i < ntau; ++ i) {
+      if (k == l) ++k;
+      data[k] = tau.data[i] + 1;
+      ++ k;
+    }
     break;
   default:
     assert(false);
-  }
-}
-
-void QuasiShuffle::compute_left_sigma() {
-  tab[0] = 0;
-  int ntau = l + r - 1; // n of tau 
-  for (int i = 0; i < ntau; ++ i) {
-    tab[i + 1] = tau -> tab[i] + 1;
-  }
-}
-
-void QuasiShuffle::compute_middle_sigma() {
-  tab[0] = 0;
-  tab[l] = 0;
-  if (l == 1 and r == 1) {
-    return;
-  }
-  int ntau = l + r - 2; // n of tau
-  int k = 1;
-  for (int i = 0; i < ntau; ++ i) {
-    if (k == l) ++k;
-    tab[k] = tau -> tab[i] + 1;
-    ++ k;
-  }
-}
-
-void QuasiShuffle::compute_right_sigma() {
-  tab[l] = 0;
-  int ntau = l + r - 1; // n of tau
-  int k = 0;
-  for (int i = 0; i < ntau; ++ i) {
-    if (k == l) ++k;
-    tab[k] = tau->tab[i] + 1;
-    ++ k;
-  }
-}
-
-bool QuasiShuffle::next() {
-  if (type == QSBase) return false;
-  if (tau -> next()) {
-    compute_sigma();
-    return true;
-  }
-  switch(type) {
-  case QSLeft:
-    if (p == PLeft) return false;
-    type = QSMiddle;
-    delete tau;
-    tau = new QuasiShuffle(l - 1, r - 1);
-    compute_middle_sigma();
-    return true;
     break;
-  case QSMiddle:
-    if (p == PMiddle or p == PLeftMiddle) return false;
-    type = QSRight;
-    delete tau;
-    tau = new QuasiShuffle(l, r - 1);
-    compute_right_sigma();
-    return true;
-    break;
-  default:
-    return false;
   }
 }
 
+
+
+Array<int>
+QuasiShuffle::surjection() const {
+  Array<int> res(l + r);
+  for (int i = 0; i < l + r; ++ i) {
+    res[i] = data[i];
+  }
+  return res;
+}
+
+GType
+QuasiShuffle::graft_at(int i) const {
+  int res = 0;
+  int j = 0;
+  for(; j < l; ++ j) {
+    if (data[j] == i) {
+      res = GLeft;
+    }
+  }
+  for(; j < l + r; ++ j) {
+    if (data[j] == i) {
+      res += GRight;
+      break;
+    }
+  }
+  return GType(res);
+  
+}
+
+Array<GType>
+QuasiShuffle::graft_word() const {
+  Array<GType> res(vmax + 1);
+  for (int i = 0; i < vmax + 1; ++ i) {
+    res[i] = graft_at(i);
+  }
+  return res;
+}
