@@ -22,7 +22,7 @@
 #define TEST_QUASI_SHUFFLE_ITERATOR_HPP
 
 #include "test.hpp"
-#include "kernel/quasi_shuffle_iterator.hpp"
+#include "kernel/quasi_shuffle.hpp"
 
 int test_QuasiShuffleIterator();
 

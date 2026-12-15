@@ -24,8 +24,9 @@
 #include "array.hpp"
 #include "common.hpp"
 
-enum QSType {QSBase, QSLeft, QSMiddle, QSRight};
 enum GType {GLeft = 1, GRight = 2, GBoth = 3};
+enum PType {PLeft, PLeftMiddle, PMiddle, PRight, PRightMiddle, PAll};
+enum QSType {QSBase, QSLeft, QSMiddle, QSRight};
 
 class QuasiShuffle{
 private:
@@ -42,6 +43,24 @@ public:
   Array<int> surjection() const;
   GType graft_at(int i) const;
   Array<GType> graft_word() const;
+};
+
+class QuasiShuffleIterator {
+private:
+  PType p;
+  QSType type;
+  QuasiShuffleIterator* tau_iter;
+  QuasiShuffle sigma;
+  void compute_left_sigma();
+  void compute_middle_sigma();
+  void compute_right_sigma();
+  void compute_sigma();
+public:
+  QuasiShuffleIterator();
+  QuasiShuffleIterator(int l, int r, PType ptype = PAll);
+  void initialize(int l, int r);
+  bool next();
+  const QuasiShuffle& get() const;  
 };
 
 inline QuasiShuffle::QuasiShuffle() {
@@ -72,6 +91,22 @@ QuasiShuffle::right() const {
 inline int
 QuasiShuffle::max_value() const {
   return vmax;
+}
+
+inline QuasiShuffleIterator::QuasiShuffleIterator() {
+  p = PAll;
+  sigma = QuasiShuffle(0, 0);
+  tau_iter = nullptr;
+}
+
+inline QuasiShuffleIterator::QuasiShuffleIterator(int l, int r, PType pp) {
+  p = pp;
+  initialize(l, r);
+}
+
+inline const QuasiShuffle&
+QuasiShuffleIterator::get() const {
+  return sigma;
 }
 
 #endif

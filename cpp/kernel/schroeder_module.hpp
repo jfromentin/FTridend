@@ -26,6 +26,8 @@
 #include "quasi_shuffle.hpp"
 #include "schroeder_tensor.hpp"
 
+
+
 template<class R>
 class SchroederModule {
 private:

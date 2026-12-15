@@ -34,14 +34,15 @@ SchroederForest SchroederTree::get_forest(int l, int al, int ar) const {
 }
 
 Array<SchroederForest> SchroederTree::left_comb_decomposition() const {
-  list<SchroederForest> res;
+  Array<SchroederForest> res(slcd);
+  int k = 0;
   BSet A = c[h];
   for (int l = 1; l<= h; ++ l) {
     BSet X = A.intersection(c[l]);
     if (not X.is_empty()) {
       int al = X.min() + 1;
       int ar = A.max();
-      res.push_back(get_forest(l, al, ar));
+      res[k ++] = get_forest(l, al, ar);
       A = BSet::range(al - 2);      
     }
   }
@@ -49,15 +50,67 @@ Array<SchroederForest> SchroederTree::left_comb_decomposition() const {
 }
 
 Array<SchroederForest> SchroederTree::right_comb_decomposition() const {
-  list<SchroederForest> res;
+  Array<SchroederForest> res(srcd);
+  int k = 0;
   BSet A = c[h];
   for (int l = 1; l<= h; ++ l) {
     BSet X = A.intersection(c[l]);
     if (not X.is_empty()) {
       int al = A.min();
       int ar = X.max() - 1;
-      res.push_back(get_forest(l, al, ar));
+      res[k ++] = get_forest(l, al, ar);
       A = BSet::range(ar + 2, n);      
+    }
+  }
+  return res;
+}
+
+void SchroederTree::compute_left_comb_decomposition_size() {
+  slcd = 0;
+  BSet A = c[h];
+  for (int l = 1; l<= h; ++ l) {
+    BSet X = A.intersection(c[l]);
+    if (not X.is_empty()) {
+      ++ slcd;
+      int al = X.min() + 1;
+      A = BSet::range(al - 2);      
+    }
+  }
+}
+
+void SchroederTree::compute_right_comb_decomposition_size() {
+  srcd = 0;
+  BSet A = c[h];
+  for (int l = 1; l<= h; ++ l) {
+    BSet X = A.intersection(c[l]);
+    if (not X.is_empty()) {
+      ++ srcd;
+      int ar = X.max() - 1;
+      A = BSet::range(ar + 2, n);      
+    }
+  }
+}
+
+SchroederTree SchroederTree::atomic_product(const SchroederTree& tl, const SchroederTree& tr, const QuasiShuffle& sigma) {
+  int k = tl.left_comb_decomposition_size();
+  int l = tr.right_comb_decomposition_size();
+  int r = sigma.max_value();
+  cout << "Sigma = " << sigma.graft_word() << endl;
+  cout << "k : " << k << endl;
+  cout << "l : " << l << endl;
+  cout << "r : " << r << endl;
+  int hl = 0;
+  int hr = 0;
+  int fl = 0;
+  int fr = 0;
+  int h = 0;
+  ShroederTree res;
+  for (int ir = 0; ir < r; ++ ir) {
+    GrafType G = sigma.graft_at(i);
+    if (G == L) {
+      ++ hl;
+      
+
     }
   }
   return res;

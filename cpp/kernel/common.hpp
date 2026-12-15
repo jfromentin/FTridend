@@ -30,6 +30,7 @@ using namespace std;
 //**********************
 //* Bit set parameters *
 //**********************
+
 using BSet_t = uint32_t;
 static const int BSet_max = 8 * sizeof(BSet_t);
 
@@ -37,4 +38,5 @@ using Int = uint16_t;
 using Coeff = int;
 static const size_t N = 16;
 static const bool verbose_display = true;
+
 #endif

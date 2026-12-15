@@ -22,7 +22,7 @@
 #define KERNEL_SCHROEDER_TREE_HPP
 
 #include "schroeder_forest.hpp"
-
+#include "quasi_shuffle.hpp"
 
 /*class SchroederForest;
   class SchroederTree;*/
@@ -55,29 +55,29 @@ struct SubForestInfo{
 
 class SchroederTree:public SchroederForest{
 protected:
+  //! Undefined size constant
+  static const uint8_t undefined_size = -1;
   //! Size of the left comb decomposition
   uint8_t slcd;
   //! Size of the right comb decomposition
-  uint8_t srcd; 
+  uint8_t srcd;
+
   
-  //ForestInfo left_forest_infos[N];
-  //ForestInfo right_forest_infos[N];
-  //  void compute_left_forest_infos();
-  //void compute_right_forest_infos();
+  void compute_left_comb_decomposition_size();
+  void compute_right_comb_decomposition_size();
 
 public:
   //! Construct the empty tree
   SchroederTree();
 
+  //! Construct a SchroederTree from an initial list
+  SchroederTree(const initializer_list<initializer_list<int>>& l);
+  
   //! Construct a Schroeder tree with a given height
   //! \param h the height of the tree
   //! \param n number of angles of the tree
   //! \raisewarning The SchroederTree is not correcty defined after the call of this constructor
   SchroederTree(int h, int n);
-  
-  //! Construct a Schroeder tree from a given initial chain
-  SchroederTree(const initializer_list<initializer_list<int>>& l);
-
 
   //! Destructor
   ~SchroederTree();
@@ -90,6 +90,15 @@ public:
 
   //! Right comb decomposition
   Array<SchroederForest> right_comb_decomposition() const;
+
+  //! Return the size of the left comb decompositon
+  int left_comb_decomposition_size() const;
+
+  //! Return the size of the left comb decompositon
+  int right_comb_decomposition_size() const;
+
+  //! Initialize the size of the left and right comb decomposition
+  void initialize();
   
   //SchroederTree(const SchroederTree&, const SchroederTree&, const QuasiShuffle &sigma);
   /*  bool validate();
@@ -128,6 +137,7 @@ public:
   //Array<SimpleCut> simple_cuts() const;
   //void set_sub_tree(SchroederTree& t, int left, int right) const;
   //void set_root(SchroederTree& t, const Cut&, const Array<SimpleCut>&) const;
+  static SchroederTree atomic_product(const SchroederTree& tl, const SchroederTree& tr, const QuasiShuffle& sigma);
 };
 
 //---------------------
@@ -152,6 +162,7 @@ SchroederTree::SchroederTree():SchroederForest() {
 inline
 SchroederTree::SchroederTree(const initializer_list<initializer_list<int>>& l):SchroederForest(l) {
   assert(c[0] == 0);
+  initialize();
 }
 
 // Delete the current SchroederTree
@@ -159,6 +170,22 @@ inline
 SchroederTree::~SchroederTree() {
 }
 
+
+inline void
+SchroederTree::initialize() {
+  compute_left_comb_decomposition_size();
+  compute_right_comb_decomposition_size();
+}
+
+inline int
+SchroederTree::left_comb_decomposition_size() const {
+  return slcd;
+}
+
+inline int
+SchroederTree::right_comb_decomposition_size() const {
+  return srcd;
+}
 
 /*inline void
 SchroederTree::sage_init(Int hh, Int nn) {

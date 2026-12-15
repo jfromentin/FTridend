@@ -39,6 +39,10 @@ int test_SchroederTree() {
   test_equal(rc2.size(), 2);
   test_equal(rc2[0], SchroederForest({{}, {1}}));
   test_equal(rc2[1], SchroederForest({{2}, {1, 2}}));
+
+  QuasiShuffle sigma(2,2);
+  SchroederTree t = SchroederTree::atomic_product(t1, t2, sigma);
+  
   
   return 0;
 }
