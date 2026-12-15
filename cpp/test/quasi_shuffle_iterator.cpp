@@ -22,10 +22,10 @@
 
 int test_QuasiShuffleIterator() {
   QuasiShuffleIterator sigma_iter(3, 3);
-  cout << endl;
+  int k = 0;
   do{
-    QuasiShuffle sigma = sigma_iter.get();
-    cout << sigma.surjection() << " : " << sigma.max_value() << " : " << sigma.graft_word() << endl;
+    ++ k;
   }while(sigma_iter.next());
+  test_equal(k, 63);
   return 0;
 }

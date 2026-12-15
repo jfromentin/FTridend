@@ -54,17 +54,8 @@ struct SubForestInfo{
 */
 
 class SchroederTree:public SchroederForest{
-protected:
-  //! Undefined size constant
-  static const uint8_t undefined_size = -1;
-  //! Size of the left comb decomposition
-  uint8_t slcd;
-  //! Size of the right comb decomposition
-  uint8_t srcd;
 
-  
-  void compute_left_comb_decomposition_size();
-  void compute_right_comb_decomposition_size();
+
 
 public:
   //! Construct the empty tree
@@ -84,7 +75,14 @@ public:
 
   //! Return the sub Shroeder forest of the given Schroeder tree given by level, left and right angles.
   SchroederForest get_forest(int l, int al, int ar) const;
+   
+  //! Return left comb decomposition size
+  int get_left_comb_decomposition_size() const;
+  
+  //! Return right comb decomposition size
+  int get_right_comb_decomposition_size() const;
 
+  
   //! Left comb decomposition
   Array<SchroederForest> left_comb_decomposition() const;
 
@@ -97,33 +95,8 @@ public:
   //! Return the size of the left comb decompositon
   int right_comb_decomposition_size() const;
 
-  //! Initialize the size of the left and right comb decomposition
-  void initialize();
   
-  //SchroederTree(const SchroederTree&, const SchroederTree&, const QuasiShuffle &sigma);
-  /*  bool validate();
-  void normalize();
-  void initialize();*/
-
-  //! Return the height of the tree as a levelled tree
-  //int height() const;
-
-  //! Return the number of angles of the tree
-  //int angles() const;
-
   
-  //BSet layer(Int i) const;
-  //Int left_forests_length() const;
-  //Int right_forests_length() const;
-  //const ForestInfo& get_left_forest_info(Int i) const;
-  //const ForestInfo& get_right_forest_info(Int i) const;
-  //void set_left_comb_forest(SchroederForest& f, Int i) const;
-  //void set_right_comb_forest(SchroederForest& f, Int i) const;
-  //Array<SchroederForest> left_comb_splitting() const;
-  //Array<SchroederForest> right_comb_splitting() const;
-
-  //void display(ostream& os = cout) const;
-
   //string to_latex() const;
   
   // Sage functions
@@ -153,16 +126,12 @@ public:
 // Construct the empty SchroederTree
 inline
 SchroederTree::SchroederTree():SchroederForest() {
-  // Left and right decompositions are empty
-  slcd = 0;
-  srcd = 0;
 }
 
 // Construct a SchroederTree from an initial list
 inline
 SchroederTree::SchroederTree(const initializer_list<initializer_list<int>>& l):SchroederForest(l) {
   assert(c[0] == 0);
-  initialize();
 }
 
 // Delete the current SchroederTree
@@ -171,21 +140,6 @@ SchroederTree::~SchroederTree() {
 }
 
 
-inline void
-SchroederTree::initialize() {
-  compute_left_comb_decomposition_size();
-  compute_right_comb_decomposition_size();
-}
-
-inline int
-SchroederTree::left_comb_decomposition_size() const {
-  return slcd;
-}
-
-inline int
-SchroederTree::right_comb_decomposition_size() const {
-  return srcd;
-}
 
 /*inline void
 SchroederTree::sage_init(Int hh, Int nn) {

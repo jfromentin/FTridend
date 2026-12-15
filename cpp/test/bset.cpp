@@ -38,11 +38,12 @@ int test_BSet() {
   test_equal(S2.size(), 5);
   test_equal(S2.min(), 3);
   test_equal(S2.max(), 14);
-  BSet S3 = S1.intersection(S2);
+  BSet S3 = S1.intersection_with(S2);
   test_equal(to_string(S3), "{5}");
   S3 = BSet::range(4, 10);
   test_equal(to_string(S3), "{4, 5, 6, 7, 8, 9, 10}");
-  test_equal(to_string(S3.intersection(S2)), "{5, 7, 10}");
+  test_equal(to_string(S3.intersection_with(S2)), "{5, 7, 10}");
+  test_equal(to_string(S3.union_with(S2)), "{3, 4, 5, 6, 7, 8, 9, 10, 14}");
   BSet S4 = BSet::range(5);
   test_equal(to_string(S4), "{1, 2, 3, 4, 5}");
   test_equal(to_string(S2.shift(3)), "{6, 8, 10, 13, 17}");

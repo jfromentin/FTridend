@@ -82,7 +82,10 @@ public:
   bool is_subset(const BSet& S) const;
 
   //! Return intersection of the current set with another one
-  BSet intersection(const BSet& S) const;
+  BSet intersection_with(const BSet& S) const;
+
+  //! Return union of the current set with another one
+  BSet union_with(const BSet& S) const;
 
   //! Return then current BSet shifted by t. Element of the returned BSet are x + t where x browse the current bitset. Elements < 1 or > 32 are ignored
   BSet shift(int t) const;
@@ -141,8 +144,12 @@ inline bool BSet::is_subset(const BSet& S) const {
   return (data | S.data)  == S.data;
 }
 
-inline BSet BSet::intersection(const BSet& S) const {
+inline BSet BSet::intersection_with(const BSet& S) const {
   return BSet(data & S.data);
+}
+
+inline BSet BSet::union_with(const BSet& S) const {
+  return BSet(data | S.data);
 }
 
 inline BSet BSet::shift(int t) const {

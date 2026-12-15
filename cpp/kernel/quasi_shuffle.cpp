@@ -20,12 +20,50 @@
 
 #include "quasi_shuffle.hpp"
 
+QuasiShuffle::QuasiShuffle(string G) {
+  vmax = G.size() - 1;
+  l = 0; r = 0;
+  for (int i = 0; i <= vmax; ++ i) {
+    switch(G[i]) {
+    case 'L':
+      ++ l;
+      break;
+    case 'R':
+      ++ r;
+      break;
+    case 'B':
+      ++ r; ++ l;
+      break;
+    default:
+      assert(false);
+    }
+  }
+  int il = 0;
+  int ir = 0;
+  for (int i = 0; i <= vmax; ++ i) {
+    switch(G[i]) {
+    case 'L':
+      data[il ++] = i;
+      break;
+    case 'R':
+      data[l + (ir ++)] = i;
+      break;
+    case 'B':
+      data[il ++] = i;
+      data[l + (ir ++)] = i;
+      break;
+    default:
+      assert(false);
+    }
+  }
+}
+
 QuasiShuffle::QuasiShuffle(const QuasiShuffle& tau, QSType type) {
  int i, k, ntau;
   vmax = tau.vmax + 1;
   switch(type) {
   case QSLeft:
-     l = tau.l + 1;
+    l = tau.l + 1;
     r = tau.r;
     data[0] = 0;
     ntau = l + r - 1;

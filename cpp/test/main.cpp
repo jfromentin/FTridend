@@ -24,6 +24,9 @@
 #include "quasi_shuffle_iterator.hpp"
 #include "schroeder_forest.hpp"
 #include "schroeder_tree.hpp"
+#include "schroeder_vector.hpp"
+#include "schroeder_tensor.hpp"
+#include "schroeder_module.hpp"
 
 using namespace std;
 
@@ -41,4 +44,7 @@ int main() {
   launch(test_QuasiShuffleIterator, "QuasiShuffleIterator");
   launch(test_SchroederForest, "SchroederForest");
   launch(test_SchroederTree, "SchroederTree");
+  launch(test_SchroederVector, "SchroederVector");
+  launch(test_SchroederTensor, "SchroederTensor");
+  launch(test_SchroederModule, "SchroederModule");
 }

@@ -26,7 +26,7 @@ int test_SchroederTree() {
   test_equal(t_empty.angles(), 0);
 
   // Left comb decomposition
-  SchroederTree t1 = {{}, {4, 6}, {4, 5, 6}, {1, 4, 5, 6}, {1, 2, 3, 4, 5, 6}};
+  SchroederTree t1= {{}, {4, 6}, {4, 5, 6}, {1, 4, 5, 6}, {1, 2, 3, 4, 5, 6}};
   Array<SchroederForest> lc1 = t1.left_comb_decomposition();
   test_equal(lc1.size(), 2);
   test_equal(lc1[0], SchroederForest({{2}, {1, 2}}));
@@ -40,9 +40,17 @@ int test_SchroederTree() {
   test_equal(rc2[0], SchroederForest({{}, {1}}));
   test_equal(rc2[1], SchroederForest({{2}, {1, 2}}));
 
-  QuasiShuffle sigma(2,2);
-  SchroederTree t = SchroederTree::atomic_product(t1, t2, sigma);
-  
+ 
+  QuasiShuffle sigma("LRB");
+  SchroederTree t = SchroederTree::atomic_product(t2, t1, sigma);
+  test_equal(t.height() , 7);
+  test_equal(t.angles(), 11);
+  test_equal(to_string(t), "[{}, {2}, {2, 9, 11}, {2, 9, 10, 11}, {2, 4, 5, 6, 9, 10, 11}, {2, 4, 5, 6, 7, 8, 9, 10, 11}, {2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}]");
+
+  QuasiShuffle sig1("LR");
+  SchroederTree t3 = {{}, {1}};
+  t = SchroederTree::atomic_product(t3, t3, sig1);
+  cout << to_string(t) << endl;
   
   return 0;
 }

@@ -10,7 +10,7 @@ PYTHON			= python
 
 KERNEL_FILES		= bset quasi_shuffle schroeder_forest schroeder_tree
 CONSOLE_FILES		=
-TEST_FILES		= test bset quasi_shuffle quasi_shuffle_iterator schroeder_forest schroeder_tree
+TEST_FILES		= test bset quasi_shuffle quasi_shuffle_iterator schroeder_forest schroeder_tree schroeder_vector schroeder_tensor schroeder_module
 PY_MODULE_FILES		= module #schroeder_tree
 PY_MODULE_DOC_FILES	= #schroeder_tree
 

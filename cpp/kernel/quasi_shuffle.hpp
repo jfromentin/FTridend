@@ -35,6 +35,7 @@ private:
   int data[N];
 public:
   QuasiShuffle();
+  QuasiShuffle(string graft);
   QuasiShuffle(int l, int r);
   QuasiShuffle(const QuasiShuffle& tau, QSType type); 
   int left() const;

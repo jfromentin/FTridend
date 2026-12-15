@@ -26,6 +26,11 @@ int test_QuasiShuffle() {
   test_equal(sigma.left(), 2);
   test_equal(sigma.right(), 3);
   test_equal(sigma.max_value(), 4);
+  QuasiShuffle sigma2("LRB");
+  test_equal(sigma2.left(), 2);
+  test_equal(sigma2.right(), 2);
+  test_equal(sigma2.max_value(), 2);
+  test_equal(sigma2.surjection(), Array<int>({0, 2, 1, 2}));
   
 
   return 0;
