@@ -27,11 +27,11 @@ module_ftridend = Extension('ftridend',
     sources = [
         'cpp/kernel/bset.cpp',
         'cpp/kernel/schroeder_forest.cpp',
-        #'cpp/kernel/schroeder_tree.cpp',
+        'cpp/kernel/schroeder_tree.cpp',
                #'cpp/kernel/schroeder_forest.cpp',
                #'cpp/kernel/packed_word.cpp',
                #
-               #'cpp/python/schroeder_tree.cpp',
+               'cpp/python/bset.cpp',
                'cpp/python/schroeder_forest.cpp',
                #'cpp/python/schroeder_vector.cpp',
                #

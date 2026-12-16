@@ -44,12 +44,14 @@ using namespace std;
   
   }*/
 int main() {
-  QuasiShuffle sig1("LR");
-  SchroederTree t3 = {{}, {1}};
-  cout << to_string(sig1.surjection()) << " : " << sig1.graft_word() << endl;
-  SchroederTree t = SchroederTree::atomic_product(t3, t3, sig1);
+
+  SchroederTree t1= {{}, {4, 6}, {4, 5, 6}, {1, 4, 5, 6}, {1, 2, 3, 4, 5, 6}};
+  SchroederTree t2 = {{}, {2}, {2, 4, 5}, {2, 3, 4, 5}, {1, 2, 3, 4, 5}};
+  QuasiShuffle sigma("LRB");
+  SchroederTree t = SchroederTree::atomic_product(t2, t1, sigma);
   cout << to_string(t) << endl;
-  
+  cout << endl;
+  t.display();
   //BSet S = {1, 3, 6 , 30, 8, 1};
   //cout << to_string(S) << endl;
   /*

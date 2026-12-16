@@ -49,23 +49,7 @@ bool SchroederForest::is_well_defined() const {
 
 
 void SchroederForest::display(ostream& os) const {
-  for (int j = 0; j <= n; ++ j) {
-    os << char('a' + j) << ' ';
-  }
-  if (verbose_display) {
-    os << "  ";
-    for (int j = 1; j <= n; ++ j) {
-      if (j < 10) os << char('0' + j);
-      else os << char('A' + j - 10);
-    }
-  }
-  os << endl;
   for (int j = 0; j <= n; ++ j)  os << "\u2502 ";
-  if (verbose_display) {
-    os << "= ";
-    for (int j = 0; j < n; ++ j) os << "\u2588";
-    os << " = " << (BSet_t)c[h];
-  }
   os << endl;
   for (int i = 1; i <= h ; ++ i) {
     bool line = false;
@@ -95,16 +79,6 @@ void SchroederForest::display(ostream& os) const {
     }
     if (line) os << "\u2524"; //-|
     else os << "\u2502"; //|
-    if (verbose_display) {
-      os << " = ";
-      f = 1;
-      for (int j = 0; j < n; ++ j) {
-	if ((BSet_t)c[h - i] & f) os << "\u2588";
-	else os << "\u2591";
-	f *= 2;
-      }
-      os << " = " << (BSet_t)c[h - i];
-    }
     os << endl;
   }
 }

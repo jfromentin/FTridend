@@ -42,7 +42,6 @@ class SchroederForest{
 public:
   static const int max_angles = 64;
   static const int max_height = max_angles;
-  static const bool verbose_display = true;
 protected:
   //! Initial chain partition giving the structure of the forest, without the last terms. Each term is given by a BitSet
   BSet c[max_height + 1];

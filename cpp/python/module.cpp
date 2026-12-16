@@ -20,6 +20,7 @@
 
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
+#include "bset.hpp"
 #include "schroeder_forest.hpp"
 //#include "schroeder_forest.hpp"
 //#include "schroeder_vector.hpp"
@@ -35,6 +36,7 @@ PyMODINIT_FUNC
 PyInit_ftridend(void)
 {
   PyObject *m;
+  if (PyType_Ready(&BSetType) < 0) return NULL;
   if (PyType_Ready(&SchroederForestType) < 0) return NULL;
   //if (PyType_Ready(&SchroederForestType) < 0) return NULL;
   //if (PyType_Ready(&SchroederVectorType) < 0) return NULL;
@@ -42,15 +44,15 @@ PyInit_ftridend(void)
   m = PyModule_Create(&ftridend_module);
   if (m == NULL) return NULL;
   
+  if (PyModule_AddObjectRef(m, "BSet", (PyObject *)&BSetType) < 0) {
+    Py_DECREF(m);
+    return NULL;
+  }
   if (PyModule_AddObjectRef(m, "SchroederForest", (PyObject *)&SchroederForestType) < 0) {
     Py_DECREF(m);
     return NULL;
   }
-  /*if (PyModule_AddObjectRef(m, "SchroederForest", (PyObject *)&SchroederForestType) < 0) {
-    Py_DECREF(m);
-    return NULL;
-  }
-  if (PyModule_AddObjectRef(m, "SchroederVector", (PyObject *)&SchroederVectorType) < 0) {
+  /*if (PyModule_AddObjectRef(m, "SchroederVector", (PyObject *)&SchroederVectorType) < 0) {
     Py_DECREF(m);
     return NULL;
     }*/
