@@ -23,16 +23,19 @@
 
 #include <iostream>
 #include <cstdint>
-#include "common.hpp"
+#include <cassert>
 
 using namespace std;
+
+using BSet_t = uint64_t;
+static const int BSet_max = 8 * sizeof(BSet_t);
 
 //**************
 //* Class BSet *
 //**************
 
-//! A class to represent subset of \f$\{1,\ldots,32\}\f$ with a 32-bits encoding.
-/** To each such set corresponds a unique integer between \f$0\f$ and \f$2^{32}-1\f$.
+//! A class to represent subset of \f$\{1,\ldots,64\}\f$ with a 64-bits encoding.
+/** To each such set corresponds a unique integer between \f$0\f$ and \f$2^{64}-1\f$.
     The integer corresponding to the set \f$S\f$ is given by \f$\sum_{i\in S} 2^{i-1}\f$.
  **/ 
 class BSet{
@@ -43,7 +46,7 @@ public:
   //! Construct the empty set
   BSet();
   
-  //! Construct a set from a 32 bits integer n using our coding
+  //! Construct a set from a 64 bits integer n using our coding
   BSet(BSet_t n);
   
   //! Construct a set from a list l of integer
@@ -87,7 +90,7 @@ public:
   //! Return union of the current set with another one
   BSet union_with(const BSet& S) const;
 
-  //! Return then current BSet shifted by t. Element of the returned BSet are x + t where x browse the current bitset. Elements < 1 or > 32 are ignored
+  //! Return then current BSet shifted by t. Element of the returned BSet are x + t where x browse the current bitset. Elements < 1 or > 64 are ignored
   BSet shift(int t) const;
   
   //! Return the BSet [1 .. a]
@@ -129,11 +132,11 @@ inline size_t BSet::hash() const {
 }
 
 inline int BSet::min() const {
-  return (data !=  0 ? (1 + __builtin_ctz(data)) : -1);
+  return (data !=  0 ? (1 + __builtin_ctzl(data)) : -1);
 }
 
 inline int BSet::max() const {
-  return (data !=  0 ? (32 - __builtin_clz(data)) : -1);
+  return (data !=  0 ? (64 - __builtin_clzl(data)) : -1);
 }
 
 inline bool BSet::is_empty() const {
@@ -166,16 +169,16 @@ inline bool BSet::operator!=(const BSet& a) const {
 
 inline BSet BSet::range(int a) {
   assert(a >= 0);
-  assert(a <= 32);
-  return  (1 << a) - 1;
+  assert(a <= 64);
+  return  (1L << a) - 1;
 }
 
 
 inline BSet BSet::range(int a, int b) {
   assert(a >= 0);
   assert(b >= 0);
-  assert(a <= 32);
-  assert(b <= 32);
+  assert(a <= 64);
+  assert(b <= 64);
   return ((a > b) ? 0 : (((1 << (b - a + 1)) - 1) << (a - 1)));    
 }
 

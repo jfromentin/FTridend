@@ -26,8 +26,6 @@
 
 #include "array.hpp"
 #include "bset.hpp"
-#include "common.hpp"
-
 
 //! A class for levelled Schroeder forest
 /** A levelled Schroeder forest with \f$n+1\f$ leaves is entierly characterized by an
@@ -42,8 +40,9 @@
 
 class SchroederForest{
 public:
-  static const int max_angles = 32;
+  static const int max_angles = 64;
   static const int max_height = max_angles;
+  static const bool verbose_display = true;
 protected:
   //! Initial chain partition giving the structure of the forest, without the last terms. Each term is given by a BitSet
   BSet c[max_height + 1];

@@ -111,7 +111,7 @@ void SchroederForest::display(ostream& os) const {
 
 string SchroederForest::to_latex() const {
   string str = "\\begin{tikzpicture}\n";
-  float x[N][N];
+  float x[max_angles][max_angles];
   for (int i = 0; i <= n; ++ i) {
     x[0][i] = i / 4.0;
   }

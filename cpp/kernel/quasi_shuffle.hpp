@@ -22,7 +22,6 @@
 #define QUASI_SHUFFLE_HPP
 
 #include "array.hpp"
-#include "common.hpp"
 
 enum GType {GLeft = 1, GRight = 2, GBoth = 3};
 enum PType {PLeft, PLeftMiddle, PMiddle, PRight, PRightMiddle, PAll};
@@ -32,7 +31,7 @@ class QuasiShuffle{
 private:
   int l, r;
   int vmax;
-  int data[N];
+  int data[64];
 public:
   QuasiShuffle();
   QuasiShuffle(string graft);
