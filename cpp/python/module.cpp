@@ -22,8 +22,7 @@
 #include <Python.h>
 #include "bset.hpp"
 #include "schroeder_forest.hpp"
-//#include "schroeder_forest.hpp"
-//#include "schroeder_vector.hpp"
+#include "schroeder_tree.hpp"
 
 static PyModuleDef ftridend_module = {
   .m_base = PyModuleDef_HEAD_INIT,
@@ -38,8 +37,8 @@ PyInit_ftridend(void)
   PyObject *m;
   if (PyType_Ready(&BSetType) < 0) return NULL;
   if (PyType_Ready(&SchroederForestType) < 0) return NULL;
-  //if (PyType_Ready(&SchroederForestType) < 0) return NULL;
-  //if (PyType_Ready(&SchroederVectorType) < 0) return NULL;
+  if (PyType_Ready(&SchroederTreeType) < 0) return NULL;
+ 
   
   m = PyModule_Create(&ftridend_module);
   if (m == NULL) return NULL;
@@ -52,10 +51,10 @@ PyInit_ftridend(void)
     Py_DECREF(m);
     return NULL;
   }
-  /*if (PyModule_AddObjectRef(m, "SchroederVector", (PyObject *)&SchroederVectorType) < 0) {
+  if (PyModule_AddObjectRef(m, "SchroederTree", (PyObject *)&SchroederTreeType) < 0) {
     Py_DECREF(m);
     return NULL;
-    }*/
+  }
 
   return m;
 }

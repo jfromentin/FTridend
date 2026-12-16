@@ -21,7 +21,7 @@
 #ifndef SCHROEDER_FOREST_DOC_HPP
 #define SCHROEDER_FOREST_DOC_HPP
 
-static const char* SchroederForest_size_doc = R"'''(
+/*static const char* SchroederForest_size_doc = R"'''(
 Return the size of the current SchroederForest.
 )'''";
 
@@ -39,6 +39,6 @@ Return the specified layer of the current SchroederForest.
 
 static const char* SchroederForest_display_doc = R"'''(
 Return a string to display the current SchroederForest.
-)'''"; 
+)'''"; */
 
 #endif

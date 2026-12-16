@@ -24,6 +24,11 @@
 //* Python type *
 //***************
 
+PyMethodDef BSetMethods[] = {
+  {"size", (PyCFunction)BSet_size, METH_NOARGS, BSet_size_doc},
+  {NULL}
+};
+
 PyTypeObject BSetType = {
   .ob_base = PyVarObject_HEAD_INIT(NULL, 0)
   .tp_name = "ftridend.BSet",

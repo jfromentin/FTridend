@@ -21,7 +21,7 @@
 #ifndef SCHROEDER_TREE_DOC_HPP
 #define SCHROEDER_TREE_DOC_HPP
 
-static const char* SchroederTree_height_doc = R"'''(
+/*static const char* SchroederTree_height_doc = R"'''(
 Return the height of the current SchroederTree.
 
 EXAMPLES::
@@ -55,8 +55,8 @@ static const char* SchroederTree_right_forest_doc = R"'''(
 Return the ith forest of the tree seen as right comb.
 )'''"; */
 
-static const char* SchroederTree_display_doc = R"'''(
+/*static const char* SchroederTree_display_doc = R"'''(
 Return a string to display the current SchroederTree.
-)'''"; 
+)'''"; */
 
 #endif

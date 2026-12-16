@@ -21,6 +21,19 @@
 #include "schroeder_tree.hpp"
 #include "schroeder_forest.hpp"
 
+PyMethodDef SchroederTreeMethods[] = {
+  //{"height", (PyCFunction)SchroederTree_height, METH_NOARGS, SchroederTree_height_doc},
+  //{"layer", (PyCFunction)SchroederTree_layer, METH_VARARGS, SchroederTree_layer_doc},
+  /*{"left_forests_length", (PyCFunction)SchroederTree_left_forests_length, METH_VARARGS, SchroederTree_left_forests_length_doc},
+  {"right_forests_length", (PyCFunction)SchroederTree_right_forests_length, METH_VARARGS, SchroederTree_right_forests_length_doc},
+  
+  {"left_forest", (PyCFunction)SchroederTree_left_forest, METH_VARARGS, SchroederTree_left_forest_doc},
+  {"right_forest", (PyCFunction)SchroederTree_right_forest, METH_VARARGS, SchroederTree_right_forest_doc},*/
+  //{"display", (PyCFunction)SchroederTree_display, METH_NOARGS, SchroederTree_display_doc},
+  //{"tikz", (PyCFunction)SchroederTree_tikz, METH_NOARGS, "Return tikz code to draw current SchroederTree"},
+  {NULL}
+};
+
 //***************
 //* Python type *
 //***************
@@ -54,7 +67,8 @@ int SchroederTreeInit(SchroederTreeObject* self, PyObject* args, PyObject* Py_UN
       // Call empty constructor
       return 0;
     }
-    else {
+    return -1;
+    /*else {
       if (PyList_CheckExact(ob)) {
 	Int h = PyList_Size(ob) + 1;
 	Int v = PyLong_AsLong(PyList_GetItem(ob, 0));
@@ -74,7 +88,7 @@ int SchroederTreeInit(SchroederTreeObject* self, PyObject* args, PyObject* Py_UN
       }
       PyErr_SetString(PyExc_AttributeError, "A list of integer is required");
       return -1;
-    }
+      }*/
   }
   PyErr_SetString(PyExc_AttributeError, "At most one argument is required");
   return -1;
@@ -84,7 +98,7 @@ int SchroederTreeInit(SchroederTreeObject* self, PyObject* args, PyObject* Py_UN
 //* Member functions *
 //********************
 
-PyObject* SchroederTree_layer(SchroederTreeObject* self, PyObject* args) {
+/*PyObject* SchroederTree_layer(SchroederTreeObject* self, PyObject* args) {
   PyObject* ob = NULL;
   if(PyArg_UnpackTuple(args, "get", 1, 1, &ob)) {
     if(PyLong_CheckExact(ob)) {
@@ -100,7 +114,7 @@ PyObject* SchroederTree_layer(SchroederTreeObject* self, PyObject* args) {
   }
   PyErr_SetString(PyExc_AttributeError, "Exactly one argument is required.");
   return NULL; 
-}
+  }*/
 
 /*PyObject* SchroederTree_left_forest(SchroederTreeObject* self, PyObject* args) {
   PyObject* ob = NULL;

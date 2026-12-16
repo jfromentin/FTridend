@@ -50,7 +50,6 @@ PyObject* SchroederTreeRepr(SchroederTreeObject*);
 //------------------
 
 PyObject* SchroederTree_height(SchroederTreeObject*, PyObject*);
-PyObject* SchroederTree_leaves(SchroederTreeObject*, PyObject*);
 PyObject* SchroederTree_layer(SchroederTreeObject*, PyObject*);
 PyObject* SchroederTree_left_forests_length(SchroederTreeObject*, PyObject*);
 PyObject* SchroederTree_right_forests_length(SchroederTreeObject*, PyObject*);
@@ -59,19 +58,18 @@ PyObject* SchroederTree_right_forest(SchroederTreeObject*, PyObject*);
 PyObject* SchroederTree_display(SchroederTreeObject*, PyObject*);
 PyObject* SchroederTree_tikz(SchroederTreeObject*, PyObject*);
 
-static PyMethodDef SchroederTreeMethods[] = {
-  {"height", (PyCFunction)SchroederTree_height, METH_NOARGS, SchroederTree_height_doc},
-  {"leaves", (PyCFunction)SchroederTree_leaves, METH_NOARGS, SchroederTree_leaves_doc},
-  {"layer", (PyCFunction)SchroederTree_layer, METH_VARARGS, SchroederTree_layer_doc},
+//static PyMethodDef SchroederTreeMethods[];//[];// = {
+  //{"height", (PyCFunction)SchroederTree_height, METH_NOARGS, SchroederTree_height_doc},
+  //{"layer", (PyCFunction)SchroederTree_layer, METH_VARARGS, SchroederTree_layer_doc},
   /*{"left_forests_length", (PyCFunction)SchroederTree_left_forests_length, METH_VARARGS, SchroederTree_left_forests_length_doc},
   {"right_forests_length", (PyCFunction)SchroederTree_right_forests_length, METH_VARARGS, SchroederTree_right_forests_length_doc},
   
   {"left_forest", (PyCFunction)SchroederTree_left_forest, METH_VARARGS, SchroederTree_left_forest_doc},
   {"right_forest", (PyCFunction)SchroederTree_right_forest, METH_VARARGS, SchroederTree_right_forest_doc},*/
-  {"display", (PyCFunction)SchroederTree_display, METH_NOARGS, SchroederTree_display_doc},
-  {"tikz", (PyCFunction)SchroederTree_tikz, METH_NOARGS, "Return tikz code to draw current SchroederTree"},
-  {NULL}
-};
+  //{"display", (PyCFunction)SchroederTree_display, METH_NOARGS, SchroederTree_display_doc},
+  //{"tikz", (PyCFunction)SchroederTree_tikz, METH_NOARGS, "Return tikz code to draw current SchroederTree"},
+//  {NULL}
+//};
 
 //--------------------
 // Object declaration
@@ -108,13 +106,13 @@ PyObject* PyObjectFromCpp(const SchroederTree& cpp) {
 //* Inline member functions *
 //***************************
 
-inline PyObject* SchroederTree_height(SchroederTreeObject* self, PyObject *Py_UNUSED(ignored)) {
+/*inline PyObject* SchroederTree_height(SchroederTreeObject* self, PyObject *Py_UNUSED(ignored)) {
   return PyLong_FromLong(self -> data.height());
-}
+  }*/
 
-inline PyObject* SchroederTree_leaves(SchroederTreeObject* self, PyObject *Py_UNUSED(ignored)) {
+/*inline PyObject* SchroederTree_leaves(SchroederTreeObject* self, PyObject *Py_UNUSED(ignored)) {
   return PyLong_FromLong(self -> data.leaves());
-}
+  }*/
 
 /*inline PyObject* SchroederTree_left_forests_length(SchroederTreeObject* self, PyObject *Py_UNUSED(ignored)) {
   return PyLong_FromLong(self -> data.left_forests_length());
@@ -124,7 +122,7 @@ inline PyObject* SchroederTree_right_forests_length(SchroederTreeObject* self, P
   return PyLong_FromLong(self -> data.right_forests_length());
   }*/
 
-inline PyObject* SchroederTree_display(SchroederTreeObject* self, PyObject *Py_UNUSED(ignored)) {
+/*inline PyObject* SchroederTree_display(SchroederTreeObject* self, PyObject *Py_UNUSED(ignored)) {
   ostringstream os;
   self -> data.display(os);
   return PyUnicode_FromString(os.str().c_str());
@@ -132,6 +130,6 @@ inline PyObject* SchroederTree_display(SchroederTreeObject* self, PyObject *Py_U
 
 inline PyObject* SchroederTree_tikz(SchroederTreeObject* self, PyObject *Py_UNUSED(ignored)) {
   return PyUnicode_FromString(self -> data.to_latex().c_str());
-}
+  }*/
 
 #endif

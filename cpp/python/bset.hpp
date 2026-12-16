@@ -59,11 +59,6 @@ PyObject* BSet_right_forest(BSetObject*, PyObject*);
 PyObject* BSet_display(BSetObject*, PyObject*);
 PyObject* BSet_tikz(BSetObject*, PyObject*);
 
-static PyMethodDef BSetMethods[] = {
-  {"size", (PyCFunction)BSet_size, METH_NOARGS, BSet_size_doc},
-  {NULL}
-};
-
 //--------------------
 // Object declaration
 //--------------------
