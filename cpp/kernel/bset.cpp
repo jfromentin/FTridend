@@ -21,7 +21,7 @@ BSet::BSet(const initializer_list<int>& l) {
 
 // to_string(const BSet&)
 string to_string(const BSet& s) {
-  string res = "{";
+  string res = "[";
   BSet_t n = (BSet_t)s;
   BSet_t p = 1;
   int i = 1;
@@ -36,5 +36,5 @@ string to_string(const BSet& s) {
     p *= 2;
     ++ i;
   }
-  return res + "}";
+  return res + "]";
 }

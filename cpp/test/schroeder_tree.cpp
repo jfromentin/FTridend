@@ -45,12 +45,12 @@ int test_SchroederTree() {
   SchroederTree t = SchroederTree::atomic_product(t2, t1, sigma);
   test_equal(t.height() , 7);
   test_equal(t.angles(), 11);
-  test_equal(to_string(t), "[{}, {2}, {2, 9, 11}, {2, 9, 10, 11}, {2, 4, 5, 6, 9, 10, 11}, {2, 4, 5, 6, 7, 8, 9, 10, 11}, {2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}]");
+  test_equal(to_string(t), "[[], [2], [2, 9, 11], [2, 9, 10, 11], [2, 4, 5, 6, 9, 10, 11], [2, 4, 5, 6, 7, 8, 9, 10, 11], [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]]");
 
   QuasiShuffle sig1("LR");
   SchroederTree t3 = {{}, {1}};
   t = SchroederTree::atomic_product(t3, t3, sig1);
-  cout << to_string(t) << endl;
+  test_equal(to_string(t), "[[], [1], [1, 2]]");
   
   return 0;
 }

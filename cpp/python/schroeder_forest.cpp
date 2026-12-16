@@ -19,12 +19,10 @@
 //****************************************************************************//
 
 #include "schroeder_forest.hpp"
-#include "schroeder_tree.hpp"
 
 //***************
 //* Python type *
 //***************
-
 
 PyTypeObject SchroederForestType = {
   .ob_base = PyVarObject_HEAD_INIT(NULL, 0)
@@ -50,17 +48,18 @@ PyTypeObject SchroederForestType = {
 
 int SchroederForestInit(SchroederForestObject* self, PyObject* args, PyObject* Py_UNUSED(ignored)) {
   PyObject* ob = NULL;
-  if (PyArg_UnpackTuple(args, "SchroederTreenInit", 0, 1, &ob)) {
+  if (PyArg_UnpackTuple(args, "SchroederForestInit", 0, 1, &ob)) {
     if (ob == NULL) {
       // Call empty constructor
       return 0;
     }
     PyTypeObject* type = Py_TYPE(ob);
-    if(strcmp(type -> tp_name, SchroederTreeType.tp_name) == 0) {
+    assert(false);
+    /*if(strcmp(type -> tp_name, SchroederTreeType.tp_name) == 0) {
       SchroederTreeObject* tree = (SchroederTreeObject*) ob;
       self -> data = SchroederForest(tree -> data);
       return 0;
-    }
+      }*/
     PyErr_SetString(PyExc_AttributeError, "Argument must be a SchroederTree.");
     return -1;
   }
@@ -73,7 +72,7 @@ int SchroederForestInit(SchroederForestObject* self, PyObject* args, PyObject* P
 //********************
 
 
-PyObject* SchroederForest_layer(SchroederForestObject* self, PyObject* args) {
+/*PyObject* SchroederForest_layer(SchroederForestObject* self, PyObject* args) {
   PyObject* ob = NULL;
   if(PyArg_UnpackTuple(args, "get", 1, 1, &ob)) {
     if(PyLong_CheckExact(ob)) {
@@ -89,4 +88,4 @@ PyObject* SchroederForest_layer(SchroederForestObject* self, PyObject* args) {
   }
   PyErr_SetString(PyExc_AttributeError, "Exactly one argument is required.");
   return NULL; 
-}
+  }*/

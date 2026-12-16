@@ -23,7 +23,7 @@
 int test_SchroederModule() {
   SchroederTree t1 = {{},{1}};
   SchroederVector<int> u = SchroederModule<int>::product(t1, t1);
-  test_equal(to_string(u), "[{}, {2}, {1, 2}] + [{}, {1, 2}] + [{}, {1}, {1, 2}]");
+  test_equal(to_string(u), "[[], [2], [1, 2]] + [[], [1, 2]] + [[], [1], [1, 2]]");
   SchroederTree t2 = {{}, {2}, {2,4,5}, {2,3,4,5}, {1,2,3,4,5}};
   SchroederVector<int> v= SchroederModule<int>::product(t2, t2);
   SchroederVector<int> vleft= SchroederModule<int>::product(t2, t2, PLeft);
