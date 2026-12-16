@@ -22,6 +22,7 @@
 #include <Python.h>
 #include "bset.hpp"
 #include "schroeder_forest.hpp"
+#include "quasi_shuffle.hpp"
 #include "schroeder_tree.hpp"
 
 static PyModuleDef ftridend_module = {
@@ -37,6 +38,7 @@ PyInit_ftridend(void)
   PyObject *m;
   if (PyType_Ready(&BSetType) < 0) return NULL;
   if (PyType_Ready(&SchroederForestType) < 0) return NULL;
+  if (PyType_Ready(&QuasiShuffleType) < 0) return NULL;
   if (PyType_Ready(&SchroederTreeType) < 0) return NULL;
  
   
